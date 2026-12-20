@@ -149,7 +149,9 @@
     tiempo:  document.getElementById('rep-tiempo'),
     play:    document.getElementById('rep-play'),
     ant:     document.getElementById('rep-ant'),
-    sig:     document.getElementById('rep-sig')
+    sig:     document.getElementById('rep-sig'),
+    mute:    document.getElementById('rep-mute'),
+    vol:     document.getElementById('rep-vol')
   };
 
   var audio = new Audio();
@@ -284,6 +286,40 @@
     var r = el.barra.getBoundingClientRect();
     audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
   });
+
+  // volumen: se recuerda en el navegador para la próxima visita
+  var volumen = 0.8;
+  try { var v = parseFloat(localStorage.getItem('rb-volumen')); if (v >= 0 && v <= 1) volumen = v; } catch (e) {}
+  var silenciado = false;
+  try { silenciado = localStorage.getItem('rb-silencio') === '1'; } catch (e) {}
+
+  function aplicarVolumen() {
+    audio.volume = volumen;
+    audio.muted = silenciado || volumen === 0;
+    el.vol.value = silenciado ? 0 : volumen;
+    el.vol.style.setProperty('--nivel', (silenciado ? 0 : volumen * 100) + '%');
+    rep.classList.toggle('silenciado', audio.muted);
+    el.mute.setAttribute('aria-label', audio.muted ? 'Activar sonido' : 'Silenciar');
+    try {
+      localStorage.setItem('rb-volumen', volumen);
+      localStorage.setItem('rb-silencio', silenciado ? '1' : '0');
+    } catch (e) {}
+  }
+  el.vol.addEventListener('input', function () {
+    volumen = parseFloat(el.vol.value);
+    silenciado = false;
+    aplicarVolumen();
+  });
+  el.mute.addEventListener('click', function () {
+    if (silenciado || volumen === 0) {
+      silenciado = false;
+      if (volumen === 0) volumen = 0.5; // si estaba en cero, vuelve a un volumen medio
+    } else {
+      silenciado = true;
+    }
+    aplicarVolumen();
+  });
+  aplicarVolumen();
 
   setInterval(guardar, 3000);
   window.addEventListener('pagehide', guardar);

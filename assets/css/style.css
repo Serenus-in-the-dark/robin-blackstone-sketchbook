@@ -488,6 +488,38 @@ nav a:hover { color: var(--oro); }
   color: var(--plata-suave);
 }
 
+/* volumen */
+.rep-volumen { display: flex; align-items: center; gap: 3px; margin-left: 4px; }
+.rep-controles .rep-parlante { width: 22px; height: 22px; border-color: transparent; color: var(--plata); }
+.rep-controles .rep-parlante svg { width: 15px; height: 15px; }
+.rep-parlante .cruz, .reproductor.silenciado .rep-parlante .ondas { display: none; }
+.reproductor.silenciado .rep-parlante .cruz { display: inline; }
+.rep-vol {
+  --nivel: 80%;
+  -webkit-appearance: none; appearance: none;
+  width: 54px; height: 16px; margin: 0; padding: 0; cursor: pointer; background: transparent;
+}
+.rep-vol::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(to right, var(--plata) var(--nivel), color-mix(in srgb, var(--plata) 25%, transparent) var(--nivel));
+}
+.rep-vol::-moz-range-track {
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(to right, var(--plata) var(--nivel), color-mix(in srgb, var(--plata) 25%, transparent) var(--nivel));
+}
+.rep-vol::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 9px; height: 9px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--marcador-fondo); border: 1.5px solid var(--marcador-borde);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--oro-claro) 70%, transparent);
+}
+.rep-vol::-moz-range-thumb {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--marcador-fondo); border: 1.5px solid var(--marcador-borde);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--oro-claro) 70%, transparent);
+}
+.rep-vol:focus-visible { outline: 1px dotted var(--plata); outline-offset: 2px; }
+
 /* el navegador bloqueó el sonido: el botón de play titila hasta que se toque la página */
 .reproductor.espera .principal { animation: titila 1.4s ease-in-out infinite; }
 @keyframes titila { 50% { border-color: var(--plata); box-shadow: 0 0 10px color-mix(in srgb, var(--plata) 60%, transparent); } }

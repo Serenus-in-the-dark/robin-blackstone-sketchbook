@@ -99,6 +99,8 @@ El reproductor de arriba a la derecha suena en todas las páginas y **no se cort
   archivo: assets/musica/danse-macabre.mp3
 ```
 
+- **Volumen:** la barrita al lado de los botones ajusta el volumen y el parlante silencia o vuelve a activar el sonido.
+  El volumen elegido se recuerda en cada navegador. (En iPhone el volumen se maneja solo con los botones del teléfono.)
 - Al cambiar de tema, cambia la lista. Si estaba sonando música, sigue sonando con la primera canción del tema nuevo.
 - Empieza a sonar sola a los **15 segundos** (se cambia en `assets/js/sitio.js`, `SEGUNDOS_PARA_EMPEZAR`).
 - Los navegadores no dejan que una página suene sin que la persona haya tocado algo antes. Si eso pasa,

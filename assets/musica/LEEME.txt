@@ -1,0 +1,3 @@
+Acá van los archivos de música del reproductor (MP3 recomendado).
+Después de subirlos, agregalos a la lista en _data/canciones.yml.
+Desde la web de GitHub se pueden subir archivos de hasta 25 MB cada uno.

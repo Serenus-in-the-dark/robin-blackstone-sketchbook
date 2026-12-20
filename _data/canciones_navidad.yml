@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────────
+#  Canciones del tema WHITE CHRISTMAS
+#  (solo suenan cuando está elegido ese tema)
+# ─────────────────────────────────────────────
+#  1. Subí el archivo a la carpeta assets/musica
+#     (MP3 recomendado; nombre sin espacios ni tildes, por ejemplo: white-christmas.mp3)
+#  2. Agregá acá un bloque con el nombre que querés que se vea y el archivo.
+#
+#  Borrá los # del principio de las líneas de abajo y cambiá los datos por los tuyos:
+
+# - titulo: "Nombre de la primera canción navideña"
+#   archivo: assets/musica/primera-navidad.mp3
+
+# - titulo: "Nombre de la segunda canción navideña"
+#   archivo: assets/musica/segunda-navidad.mp3

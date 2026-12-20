@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────
+#  Canciones del tema MEDIANOCHE (el original)
+# ─────────────────────────────────────────────
+#  1. Subí el archivo de la canción a la carpeta assets/musica
+#     (MP3 recomendado; nombre sin espacios ni tildes, por ejemplo: danse-macabre.mp3)
+#  2. Agregá acá un bloque con el nombre que querés que se vea y el archivo:
+#
+#  - titulo: "Danse Macabre · Saint-Saëns"
+#    archivo: assets/musica/danse-macabre.mp3
+#
+#  Suenan en este orden. Al terminar la última, vuelve a empezar.
+#  Borrá los # del principio de las líneas de abajo y cambiá los datos por los tuyos:
+
+# - titulo: "Nombre de la primera canción"
+#   archivo: assets/musica/primera-cancion.mp3
+
+# - titulo: "Nombre de la segunda canción"
+#   archivo: assets/musica/segunda-cancion.mp3

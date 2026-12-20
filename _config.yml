@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────
+#  Sketchbook de vestuario · Robin Blackstone
+# ─────────────────────────────────────────────
+
+title: "Sketchbook de Robin Blackstone"
+description: "Cuaderno de looks góticos y victorianos de Robin Blackstone"
+lang: es
+
+# IMPORTANTE: tiene que coincidir con el nombre de tu repositorio en GitHub.
+# Si tu repo se llama "robin-blackstone-sketchbook", dejalo así.
+baseurl: "/robin-blackstone-sketchbook"
+url: ""
+
+# Cada look es un archivo .md dentro de la carpeta _looks
+collections:
+  looks:
+    output: true
+    permalink: /looks/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: looks
+    values:
+      layout: look
+
+exclude:
+  - README.md

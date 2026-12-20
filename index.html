@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<section class="portada">
+  <p class="antetitulo">✦ Cuaderno de vestuario ✦</p>
+  <h1>El guardarropa de Robin Blackstone</h1>
+  <p class="lema">Encaje, terciopelo y medianoche</p>
+</section>
+
+{% assign looks = site.looks | sort: "fecha" | reverse %}
+{% assign todas = "" | split: "" %}
+{% for l in looks %}{% if l.etiquetas %}{% assign todas = todas | concat: l.etiquetas %}{% endif %}{% endfor %}
+{% assign todas = todas | uniq | sort %}
+
+<div class="filtros">
+  <button class="filtro activo" data-etiqueta="todas">Todos</button>
+  {% for e in todas %}<button class="filtro" data-etiqueta="{{ e }}">{{ e }}</button>{% endfor %}
+</div>
+
+<div class="galeria">
+  {% for look in looks %}
+  <a class="tarjeta hoja" href="{{ look.url | relative_url }}" data-etiquetas="{{ look.etiquetas | join: '|' }}">
+    <i class="marco a-mano"></i>
+    <p class="cab"><span>Blackstone</span><span>Lámina Nº {{ forloop.rindex }}</span></p>
+    <div class="ventana">
+      <svg class="deco esq-izq"><use href="#estrella"/></svg>
+      <svg class="deco esq-der"><use href="#luna"/></svg>
+      <i class="borde a-mano"></i>
+      {% if look.imagenes %}{% assign portada = look.imagenes.first %}{% else %}{% assign portada = look.imagen | default: 'assets/img/looks/sin-boceto.svg' %}{% endif %}
+      <img src="{{ portada | relative_url }}" alt="{{ look.title }}" loading="lazy">
+    </div>
+    <p class="orn"><svg><use href="#estrella"/></svg><svg class="grande"><use href="#luna"/></svg><svg><use href="#estrella"/></svg></p>
+    <h2 class="tit">{{ look.title }}</h2>
+    {% if look.ocasion %}<p class="subtitulo">{{ look.ocasion }}</p>{% endif %}
+    <p class="modista">{% if look.modista %}<span>Confección de</span>{{ look.modista }}{% endif %}</p>
+    <span class="sello"><i class="cera"></i><b>RB</b></span>
+  </a>
+  {% endfor %}
+</div>

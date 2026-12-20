@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+
+  <!-- Tipografías de época -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  <!-- Aplica el tema guardado (Medianoche o White Christmas) antes de dibujar la página, para que no parpadee -->
+  <script>try { var t = localStorage.getItem('rb-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}</script>
+</head>
+<body>
+
+  <!-- ═══ Ornamentos compartidos ═══
+       Filtros de trazo "a mano" y de cera, y los adornos que usan las láminas.
+       En White Christmas, el contenido de #luna se reemplaza por el de #copo (copo de nieve). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="aMano"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/></filter>
+    <filter id="cera"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter>
+    <symbol id="luna" viewBox="0 0 24 24"><path d="M15.5 2.5a9.5 9.5 0 1 0 6 16.6A8 8 0 0 1 15.5 2.5z"/></symbol>
+    <symbol id="copo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M2.9 17.25l18.2-10.5"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2l3.4-.9-.9-3.4M20.4 13.8l-3.4.9.9 3.4M3.6 13.8l3.4.9-.9 3.4M20.4 10.2l-3.4-.9.9-3.4"/></g></symbol>
+    <symbol id="estrella" viewBox="0 0 24 24"><path d="M12 0l1.8 10.2L24 12l-10.2 1.8L12 24l-1.8-10.2L0 12l10.2-1.8z"/></symbol>
+  </svg>
+
+
+  <!-- ═══ Cabecera (nunca se recarga: por eso la música no se corta) ═══ -->
+  <header class="cabecera">
+
+    <div class="cabecera-izquierda">
+      <!-- Selector de temas -->
+      <div class="temas">
+        <button class="temas-boton" id="temas-boton" aria-expanded="false" aria-controls="temas-menu">✦ Temas</button>
+        <div class="temas-menu" id="temas-menu" hidden>
+          <button data-tema="medianoche"><span class="muestra"><i style="background:#16121a"></i><i style="background:#5b1a2a"></i><i style="background:#b8975a"></i><i style="background:#d8d6d2"></i></span>Medianoche</button>
+          <button data-tema="navidad"><span class="muestra"><i style="background:#F0E6D2"></i><i style="background:#E6C76B"></i><i style="background:#8FAECC"></i><i style="background:#C6DEF1"></i></span>White Christmas</button>
+        </div>
+      </div>
+
+      <a href="{{ '/' | relative_url }}" class="marca">
+        <span class="monograma">RB</span>
+        <span class="marca-texto">Robin Blackstone<small>Sketchbook de vestuario</small></span>
+      </a>
+    </div>
+
+    <div class="cabecera-derecha">
+      <nav>
+        <a href="{{ '/' | relative_url }}">Looks</a>
+        <a href="{{ '/perfil/' | relative_url }}">Su estilo</a>
+      </nav>
+
+      <!-- Reproductor de música
+           Canciones: _data/canciones.yml (Medianoche) y _data/canciones_navidad.yml (White Christmas) -->
+      <div class="reproductor" id="reproductor" aria-label="Reproductor de música">
+
+        <!-- Medianoche: rosa negra con tallo de espinas -->
+        <svg class="rosa" viewBox="0 0 56 78" aria-hidden="true">
+          <!-- tallo con espinas -->
+          <path class="tallo" d="M28 40 C25 50 31 60 27 77" fill="none" stroke-width="1.6"/>
+          <path d="M27.4 47.5 l-4.6 -1.6 l4.4 -1.4z M29.6 55 l4.6 -1.2 l-4 -2z M27.2 64.5 l-4.6 -1 l4.2 -2z M28 71 l4.4 -1.6 l-4.2 -1.6z" class="espinas"/>
+          <!-- hoja -->
+          <path class="hoja-rosa" d="M29 58 q9 -7 15 -3 q-6 7 -15 3z" stroke-width=".7"/>
+          <path class="nervio" d="M30 58 q6 -2 12 -2.6" fill="none" stroke-width=".4"/>
+          <!-- sépalos -->
+          <path class="sepalo" d="M19 36 l9 6 l9 -6 l-9 3z" stroke-width=".6"/>
+          <!-- pétalos (se abren y cierran lentamente) -->
+          <g class="petalos" stroke-width=".8" stroke-linejoin="round">
+            <path class="p-fondo" d="M15 19 Q16 6 28 6 Q40 6 41 19 Q36 13 28 14 Q20 13 15 19Z"/>
+            <path class="p-izq" d="M13 18 Q10 33 24 39 Q17 30 20 21 Q16 22 13 18Z"/>
+            <path class="p-der" d="M43 18 Q46 33 32 39 Q39 30 36 21 Q40 22 43 18Z"/>
+            <path class="p-frente" d="M19 21 Q19 36 28 39 Q37 36 37 21 Q33 25 28 25.5 Q23 25 19 21Z"/>
+            <path class="p-medio" d="M23 24 Q24 34 28 36 Q32 34 33 24 Q31 28 28 28.5 Q25 28 23 24Z"/>
+            <path class="p-capullo" d="M20 17 Q22 10 28 10 Q34 10 36 17 Q33 21.5 28 21.5 Q23 21.5 20 17Z"/>
+          </g>
+          <path d="M28 14 q5 0 5 4 q0 4 -5 4 q-4 0 -4 -3.4 q0 -2.6 3.4 -2.6 q2.4 0 2.4 1.8" class="espiral p-capullo" fill="none" stroke-width=".7"/>
+        </svg>
+
+        <!-- White Christmas: flor de Pascua roja (Euphorbia pulcherrima) -->
+        <svg class="flor" viewBox="0 0 72 72" aria-hidden="true">
+          <defs>
+            <linearGradient id="rojo-interior" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#A31F27"/><stop offset="1" stop-color="#E8565B"/>
+            </linearGradient>
+            <linearGradient id="rojo-claro" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#B8262E"/><stop offset="1" stop-color="#F06A6F"/>
+            </linearGradient>
+          </defs>
+          <!-- flor de Pascua (Euphorbia pulcherrima): se mece mientras suena la música -->
+          <g class="corola">
+              <g transform="translate(36 36) rotate(5.0)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q0.48 -16.0 1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(56.4)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 -1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q-0.48 -16.0 -1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(107.9)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q0.48 -16.0 1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(159.3)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 -1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q-0.48 -16.0 -1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(210.7)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q0.48 -16.0 1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(262.1)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 -1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q-0.48 -16.0 -1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(313.6)"><path class="bractea" d="M0 0 C10.5 -7.04 11.025 -19.84 1.2 -32 C-11.025 -19.84 -10.5 -7.04 0 0Z"/><path class="vena" d="M0 -3 Q0.48 -16.0 1.08 -28.16" fill="none"/></g>
+              <g transform="translate(36 36) rotate(32)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q0.32000000000000006 -9.0 0.7200000000000001 -15.84" fill="none"/></g>
+              <g transform="translate(36 36) rotate(92)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 -0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q-0.32000000000000006 -9.0 -0.7200000000000001 -15.84" fill="none"/></g>
+              <g transform="translate(36 36) rotate(152)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q0.32000000000000006 -9.0 0.7200000000000001 -15.84" fill="none"/></g>
+              <g transform="translate(36 36) rotate(212)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 -0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q-0.32000000000000006 -9.0 -0.7200000000000001 -15.84" fill="none"/></g>
+              <g transform="translate(36 36) rotate(272)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q0.32000000000000006 -9.0 0.7200000000000001 -15.84" fill="none"/></g>
+              <g transform="translate(36 36) rotate(332)"><path class="bractea-interior" d="M0 0 C7.5 -3.96 7.875 -11.16 -0.8 -18 C-7.875 -11.16 -7.5 -3.96 0 0Z"/><path class="vena" d="M0 -3 Q-0.32000000000000006 -9.0 -0.7200000000000001 -15.84" fill="none"/></g>
+          </g>
+        </svg>
+
+        <div class="rep-cuerpo">
+          <p class="rep-titulo" id="rep-titulo">Cargando…</p>
+          <div class="rep-tallo" id="rep-barra" title="Tocá para adelantar o retroceder"><div class="rep-relleno" id="rep-relleno"></div></div>
+          <div class="rep-controles">
+            <button id="rep-ant" aria-label="Canción anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5v14L9 12z"/></svg></button>
+            <button id="rep-play" class="principal" aria-label="Reproducir">
+              <svg class="icono-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icono-pausa" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            <button id="rep-sig" aria-label="Canción siguiente"><svg viewBox="0 0 24 24"><path d="M15.8 5H18v14h-2.2zM5 5v14l10-7z"/></svg></button>
+            <span class="rep-tiempo" id="rep-tiempo">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- ═══ Contenido de cada página (es lo único que cambia al navegar) ═══ -->
+  <main>
+    {{ content }}
+  </main>
+
+
+  <footer class="pie-pagina">
+    <span class="ornamento">✦ ❦ ✦</span>
+    <p>Del guardarropa privado de Robin Blackstone</p>
+  </footer>
+
+
+  <!-- Listas de canciones de cada tema (se arman solas a partir de los archivos de _data) -->
+  <script>
+    window.CANCIONES = {
+      medianoche: [{% for c in site.data.canciones %}
+        { "titulo": {{ c.titulo | jsonify }}, "archivo": {{ c.archivo | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],
+      navidad: [{% for c in site.data.canciones_navidad %}
+        { "titulo": {{ c.titulo | jsonify }}, "archivo": {{ c.archivo | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    };
+  </script>
+  <script src="{{ '/assets/js/sitio.js' | relative_url }}"></script>
+</body>
+</html>

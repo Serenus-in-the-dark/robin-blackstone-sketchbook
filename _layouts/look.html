@@ -1,0 +1,90 @@
+---
+layout: default
+---
+<article class="look">
+  <a class="volver" href="{{ '/' | relative_url }}">← Volver al cuaderno</a>
+
+  <div class="look-grid">
+    {% comment %} Lista de imágenes: "imagenes" (varias) o "imagen" (una sola) {% endcomment %}
+    {% if page.imagenes %}{% assign fotos = page.imagenes %}
+    {% elsif page.imagen %}{% assign fotos = page.imagen | split: "|||" %}
+    {% else %}{% assign fotos = "assets/img/looks/sin-boceto.svg" | split: "|||" %}{% endif %}
+
+    <figure class="hoja grande">
+      <i class="marco a-mano"></i>
+      <p class="cab"><span>Guardarropa Blackstone</span><span>{{ page.estacion }}</span></p>
+      <div class="ventana">
+        <svg class="deco esq-izq"><use href="#estrella"/></svg>
+        <svg class="deco esq-der"><use href="#luna"/></svg>
+        <i class="borde a-mano"></i>
+        <div class="pista" id="pista">
+          {% for f in fotos %}
+          <img src="{{ f | relative_url }}" alt="{{ page.title }} · imagen {{ forloop.index }}"{% if forloop.first %} class="activa"{% endif %}>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if fotos.size > 1 %}
+      <div class="paginas">
+        <button class="pasar" id="anterior" aria-label="Imagen anterior">❮</button>
+        <p class="orn"><svg><use href="#estrella"/></svg><svg class="grande"><use href="#luna"/></svg><svg><use href="#estrella"/></svg></p>
+        <button class="pasar" id="siguiente" aria-label="Imagen siguiente">❯</button>
+      </div>
+      <p class="contador"><span id="actual">1</span> de {{ fotos.size }}</p>
+      {% else %}
+      <p class="orn"><svg><use href="#estrella"/></svg><svg class="grande"><use href="#luna"/></svg><svg><use href="#estrella"/></svg></p>
+      {% endif %}
+
+      <span class="sello"><i class="cera"></i><b>RB</b></span>
+    </figure>
+
+    <div class="ficha">
+      {% if page.fecha %}<p class="fecha">{{ page.fecha | date: "%d/%m/%Y" }}</p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.ocasion %}<p class="ocasion">{{ page.ocasion }}</p>{% endif %}
+
+      <dl class="datos">
+        {% if page.modista %}<dt>Modista</dt><dd>{{ page.modista }}</dd>{% endif %}
+        {% if page.estacion %}<dt>Estación</dt><dd>{{ page.estacion }}</dd>{% endif %}
+        {% if page.donde_lo_use %}
+        <dt>¿Dónde lo usé?</dt>
+        <dd>
+          <ul class="usos">
+            {% for uso in page.donde_lo_use %}
+            <li><a href="{{ uso.link }}" target="_blank" rel="noopener">{{ uso.tema }}</a></li>
+            {% endfor %}
+          </ul>
+        </dd>
+        {% endif %}
+      </dl>
+
+      {% if page.paleta %}
+      <h3>Paleta</h3>
+      <div class="paleta">
+        {% for c in page.paleta %}<span style="background:{{ c }}" title="{{ c }}"></span>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if page.prendas %}
+      <h3>Prendas</h3>
+      <ul class="prendas">
+        {% for p in page.prendas %}
+        <li><strong>{{ p.pieza }}</strong>{% if p.detalle %}<span>{{ p.detalle }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if page.etiquetas %}
+      <p class="etiquetas">
+        {% for e in page.etiquetas %}<span>{{ e }}</span>{% endfor %}
+      </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <section class="notas">
+    <h2>Notas</h2>
+    {{ content }}
+  </section>
+
+</article>

@@ -21,7 +21,7 @@ permalink: /galeria/
     <button type="button" class="cuadro {{ c.tamano | default: 'mediano' }}" data-cartela="cartela-{{ forloop.index }}" aria-expanded="false" aria-label="Ver la cartela de {{ c.title | default: 'esta obra' | escape }}">
       <i class="cordel"></i>
       <span class="obra{% if c.marco %} con-marco{% elsif c.enmarcado %} ya-enmarcado{% else %} marco-simple{% endif %}">
-        {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}"></span>{% endif %}
+        {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}">{% if c.cortina %}<span class="cortina"><i></i><i></i><b>Obra velada</b></span>{% endif %}</span>{% endif %}
         {% if c.marco %}<img class="moldura" src="{{ c.marco | relative_url }}" alt="">{% endif %}
       </span>
       <span class="chapa">Nº {{ forloop.index }}</span>
@@ -46,6 +46,7 @@ permalink: /galeria/
       </dl>
       <div class="cartela-texto">{{ c.content | markdownify }}</div>
       {% if c.ubicacion %}<dl><dt>Ubicación</dt><dd>{{ c.ubicacion }}</dd></dl>{% endif %}
+      {% if c.credito %}<p class="cartela-credito">{{ c.credito }}</p>{% endif %}
     </article>
     {% endfor %}
   </aside>

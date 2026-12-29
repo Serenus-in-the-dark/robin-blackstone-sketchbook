@@ -428,7 +428,30 @@ nav a:hover { color: var(--oro); }
 
 .obra { position: relative; display: block; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--sombra) calc(75% * var(--sombra-fuerza)), transparent)); transition: filter .3s; }
 .obra img { display: block; width: 100%; }
+.lienzo { position: relative; display: block; }
 .obra.con-marco .lienzo { position: absolute; }
+
+/* cortina de terciopelo para las obras veladas (cortina: true) */
+.cortina { position: absolute; inset: 0; overflow: hidden; }
+.cortina i {
+  position: absolute; top: 0; bottom: 0; width: 51%;
+  background:
+    linear-gradient(rgba(0, 0, 0, .45), transparent 14%, transparent 80%, rgba(0, 0, 0, .5)),
+    repeating-linear-gradient(90deg, #3a0a16 0, #7d2036 9px, #571224 15px, #2a0710 22px);
+  border-bottom: 3px solid #b8975a;
+  transition: transform 1s cubic-bezier(.6, 0, .3, 1);
+}
+.cortina i:first-child { left: 0; }
+.cortina i:nth-child(2) { right: 0; }
+.cortina b {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 18px;
+  color: #f0dcae; text-shadow: 0 1px 5px #000; transition: opacity .3s;
+}
+.descorrido .cortina i:first-child { transform: translateX(-88%); }
+.descorrido .cortina i:nth-child(2) { transform: translateX(88%); }
+.descorrido .cortina b { opacity: 0; }
+.cartela-obra .cortina { display: none; }
 .obra.con-marco .lienzo img { height: 100%; object-fit: cover; }
 .obra.con-marco .moldura { position: relative; }
 .obra.marco-simple {
@@ -461,6 +484,7 @@ nav a:hover { color: var(--oro); }
 .cartela-texto { padding: 2px 0; border-top: 1px solid #b59a66; line-height: 1.45; }
 .cartela-texto p { margin: 10px 0; }
 .cartela-texto:empty { display: none; }
+.cartela-credito { margin: 8px 0 0; padding-top: 8px; border-top: 1px dotted #b59a66; font-style: italic; font-size: 15px; line-height: 1.3; color: #5d4a2c; }
 .cartela-cerrar {
   position: absolute; top: 14px; right: 14px; z-index: 2; display: none;
   width: 40px; height: 40px; padding: 0; cursor: pointer;
@@ -673,5 +697,5 @@ nav a:hover { color: var(--oro); }
 /* si la persona pidió menos movimiento en su sistema: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {
   .rosa .petalos path, .rosa .espiral, .reproductor .rosa, .flor .corola, .cartela { animation: none !important; }
-  .cartelas, .cuadro { transition: none !important; }
+  .cartelas, .cuadro, .cortina i { transition: none !important; }
 }

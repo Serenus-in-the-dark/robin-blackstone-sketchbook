@@ -17,6 +17,8 @@ marco: assets/img/marcos/nombre-del-marco.png    # PNG con el centro transparent
 hueco: "12% 12% 12% 12%"     # cuánto ocupa el marco: arriba, derecha, abajo, izquierda
 # enmarcado: true            # usá esto (y borrá marco y hueco) si la imagen ya trae su marco
 tamano: mediano              # chico, mediano o grande
+# cortina: true              # tapa la obra con una cortina que se corre al tocarla
+# credito: "Obra real de..."  # crédito pequeño al pie de la cartela
 ---
 
 Acá va la breve descripción del cuadro.

@@ -76,6 +76,8 @@ La pestaña **Galería Blackstone** muestra todos los cuadros; al tocar uno, su 
 | `marco` + `hueco` | El marco y cuánto ocupa de cada lado: `"arriba derecha abajo izquierda"` en % |
 | `enmarcado: true` | Si la imagen ya trae el marco incluido (reemplaza a `marco` y `hueco`) |
 | `tamano` | `chico`, `mediano` o `grande` |
+| `cortina: true` | Tapa la obra con una cortina de terciopelo que se corre al tocarla |
+| `credito` | Crédito pequeño al pie de la cartela (autor y técnica reales, por ejemplo) |
 
 La breve descripción va debajo de la segunda línea `---`. Sin `marco` ni `enmarcado`, el cuadro lleva un marco dorado sencillo.
 

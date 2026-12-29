@@ -135,12 +135,14 @@
     var cuadros = salon.querySelectorAll('.cuadro');
     var guia = salon.querySelector('#cartela-guia');
     var copia = salon.querySelector('#cartela-obra');
-    var elegido = null;
+    var elegido = null, espera = null;
 
     function mostrar(cuadro) {
+      clearTimeout(espera);
       elegido = cuadro;
       cuadros.forEach(function (c) {
         c.classList.toggle('elegido', c === cuadro);
+        c.classList.toggle('descorrido', c === cuadro);
         c.setAttribute('aria-expanded', c === cuadro);
       });
       salon.querySelectorAll('.cartela').forEach(function (t) {
@@ -156,7 +158,14 @@
     }
 
     cuadros.forEach(function (c) {
-      c.addEventListener('click', function () { mostrar(c === elegido ? null : c); });
+      c.addEventListener('click', function () {
+        if (c === elegido) { mostrar(null); return; }
+        if (!c.querySelector('.cortina')) { mostrar(c); return; }
+        // obra velada: primero se corre la cortina y después aparece la cartela
+        mostrar(null);
+        c.classList.add('descorrido');
+        espera = setTimeout(function () { mostrar(c); }, 1100);
+      });
     });
     cerrarCartela = function () {
       var antes = elegido;

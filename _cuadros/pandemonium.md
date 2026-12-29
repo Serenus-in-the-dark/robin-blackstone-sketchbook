@@ -3,6 +3,7 @@ title: "Pandemónium (Pandemonium)"
 orden: 4
 autor: "John Martin"
 anio: "1841"
+escuela: "Romanticismo inglés"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/pandemonium.jpg
 tamano: grande

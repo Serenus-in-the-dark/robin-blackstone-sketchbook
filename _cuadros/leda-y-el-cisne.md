@@ -2,6 +2,7 @@
 title: "Leda y el cisne (Leda et le cygne)"
 orden: 7
 autor: "Tadeusz Styka"
+escuela: "Academicismo tardío, siglo XX"
 imagen: assets/img/cuadros/leda-y-el-cisne.jpg
 tamano: grande
 cortina: true

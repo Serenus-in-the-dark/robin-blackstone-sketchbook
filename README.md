@@ -71,7 +71,7 @@ La pestaña **Galería Blackstone** muestra todos los cuadros; al tocar uno, su 
 | Campo | Qué es |
 |---|---|
 | `title`, `orden` | Título de la obra y su lugar en la pared (obligatorios) |
-| `autor`, `anio`, `tecnica`, `adquisicion`, `ubicacion` | Datos de la cartela |
+| `autor`, `anio`, `escuela`, `tecnica`, `adquisicion`, `ubicacion` | Datos de la cartela |
 | `imagen` | La pintura |
 | `marco` + `hueco` | El marco y cuánto ocupa de cada lado: `"arriba derecha abajo izquierda"` en % |
 | `enmarcado: true` | Si la imagen ya trae el marco incluido (reemplaza a `marco` y `hueco`) |

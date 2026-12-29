@@ -3,6 +3,7 @@ title: "Sol ardiente (Flaming June)"
 orden: 8
 autor: "Lord Frederic Leighton"
 anio: "1895"
+escuela: "Academicismo victoriano y esteticismo"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/sol-ardiente.jpg
 tamano: mediano

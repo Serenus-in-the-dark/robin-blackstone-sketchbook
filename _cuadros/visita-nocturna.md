@@ -2,6 +2,7 @@
 title: "Visita nocturna (Nightly Visit)"
 orden: 3
 autor: "outrunyouth (Victor)"
+escuela: "Arte contemporáneo"
 tecnica: "Óleo sobre tabla, con veladuras oscuras"
 credito: "Obra real: Nightly Visit, ilustración digital 3D de outrunyouth (Victor), hecha en Blender."
 imagen: assets/img/cuadros/visita-nocturna.jpg

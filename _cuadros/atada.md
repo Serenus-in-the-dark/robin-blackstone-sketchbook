@@ -3,6 +3,7 @@ title: "Atada"
 orden: 6
 autor: "Tadeusz Styka"
 anio: "1940"
+escuela: "Academicismo tardío, siglo XX"
 imagen: assets/img/cuadros/atada.jpg
 tamano: grande
 cortina: true

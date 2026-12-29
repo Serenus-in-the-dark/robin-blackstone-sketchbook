@@ -3,6 +3,7 @@ title: "El pecado"
 orden: 5
 autor: "Heinrich Lossow"
 anio: "1880"
+escuela: "Academicismo alemán"
 imagen: assets/img/cuadros/el-pecado.jpg
 tamano: mediano
 cortina: true

@@ -8,6 +8,7 @@ title: "Título de la obra"
 orden: 1                     # lugar en la pared (1 = primero)
 autor: "Nombre del autor"
 anio: "c. 1850"
+escuela: "Prerrafaelismo"     # escuela o periodo
 tecnica: "Óleo sobre lienzo"
 adquisicion: "Cuándo y cómo llegó a la colección"
 ubicacion: "Dónde está colgado"

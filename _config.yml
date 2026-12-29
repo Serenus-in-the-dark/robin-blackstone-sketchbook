@@ -16,6 +16,9 @@ collections:
   looks:
     output: true
     permalink: /looks/:name/
+  # Cada cuadro de la Galería Blackstone es un archivo .md dentro de _cuadros
+  cuadros:
+    output: false
 
 defaults:
   - scope:

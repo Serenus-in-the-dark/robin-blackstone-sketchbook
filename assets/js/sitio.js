@@ -124,7 +124,57 @@
   });
 
 
+  /* ─── Galería Blackstone: al tocar un cuadro aparece su cartela ─── */
+
+  var cerrarCartela = null; // la función para cerrar, si estamos en la galería
+
+  function iniciarCuadros() {
+    cerrarCartela = null;
+    var salon = document.querySelector('main #salon');
+    if (!salon) return;
+    var cuadros = salon.querySelectorAll('.cuadro');
+    var guia = salon.querySelector('#cartela-guia');
+    var copia = salon.querySelector('#cartela-obra');
+    var elegido = null;
+
+    function mostrar(cuadro) {
+      elegido = cuadro;
+      cuadros.forEach(function (c) {
+        c.classList.toggle('elegido', c === cuadro);
+        c.setAttribute('aria-expanded', c === cuadro);
+      });
+      salon.querySelectorAll('.cartela').forEach(function (t) {
+        t.hidden = !cuadro || t.id !== cuadro.dataset.cartela;
+      });
+      guia.hidden = !!cuadro;
+      salon.classList.toggle('abierta', !!cuadro);
+      if (cuadro) {
+        // en el celular la cartela tapa la pared: lleva una copia chica del cuadro
+        copia.replaceChildren(cuadro.querySelector('.obra').cloneNode(true));
+        salon.querySelector('#cartelas').scrollTop = 0;
+      }
+    }
+
+    cuadros.forEach(function (c) {
+      c.addEventListener('click', function () { mostrar(c === elegido ? null : c); });
+    });
+    cerrarCartela = function () {
+      var antes = elegido;
+      if (!antes) return;
+      mostrar(null);
+      antes.focus({ preventScroll: true });
+    };
+    salon.querySelector('#cartela-cerrar').addEventListener('click', cerrarCartela);
+    salon.querySelector('#cartela-velo').addEventListener('click', cerrarCartela);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cerrarCartela) cerrarCartela();
+  });
+
+
   function iniciarPagina() {
+    iniciarCuadros();
     iniciarFiltros();
     iniciarPasador();
   }

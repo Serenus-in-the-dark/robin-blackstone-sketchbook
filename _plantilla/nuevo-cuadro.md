@@ -1,0 +1,22 @@
+---
+# ✦ PLANTILLA PARA UN CUADRO NUEVO ✦
+# 1. Copiá este archivo dentro de la carpeta _cuadros
+# 2. Ponele un nombre sin espacios ni tildes, por ejemplo: retrato-de-la-abuela.md
+# 3. Completá los datos. Lo que no uses, podés borrarlo (menos title y orden).
+
+title: "Título de la obra"
+orden: 1                     # lugar en la pared (1 = primero)
+autor: "Nombre del autor"
+anio: "c. 1850"
+tecnica: "Óleo sobre lienzo"
+adquisicion: "Cuándo y cómo llegó a la colección"
+ubicacion: "Dónde está colgado"
+
+imagen: assets/img/cuadros/nombre-de-la-pintura.jpg
+marco: assets/img/marcos/nombre-del-marco.png    # PNG con el centro transparente
+hueco: "12% 12% 12% 12%"     # cuánto ocupa el marco: arriba, derecha, abajo, izquierda
+# enmarcado: true            # usá esto (y borrá marco y hueco) si la imagen ya trae su marco
+tamano: mediano              # chico, mediano o grande
+---
+
+Acá va la breve descripción del cuadro.

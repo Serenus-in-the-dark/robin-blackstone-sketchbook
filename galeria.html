@@ -1,0 +1,53 @@
+---
+layout: default
+title: Galería Blackstone
+permalink: /galeria/
+---
+<section class="portada">
+  <p class="antetitulo">✦ Catálogo de la colección ✦</p>
+  <h1>Galería Blackstone</h1>
+  <p class="lema">Observar, clasificar, conservar</p>
+</section>
+
+{% assign cuadros = site.cuadros | sort: "orden" %}
+<div class="salon{% if cuadros.size == 0 %} vacio{% endif %}" id="salon">
+
+  <!-- La pared con todos los cuadros -->
+  <div class="pared">
+    {% if cuadros.size == 0 %}
+    <p class="pared-vacia">Las obras aguardan su marco.<br>La colección será colgada en breve.</p>
+    {% endif %}
+    {% for c in cuadros %}
+    <button type="button" class="cuadro {{ c.tamano | default: 'mediano' }}" data-cartela="cartela-{{ forloop.index }}" aria-expanded="false" aria-label="Ver la cartela de {{ c.title | default: 'esta obra' | escape }}">
+      <i class="cordel"></i>
+      <span class="obra{% if c.marco %} con-marco{% elsif c.enmarcado %} ya-enmarcado{% else %} marco-simple{% endif %}">
+        {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}"></span>{% endif %}
+        {% if c.marco %}<img class="moldura" src="{{ c.marco | relative_url }}" alt="">{% endif %}
+      </span>
+      <span class="chapa">Nº {{ forloop.index }}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <!-- La cartela del cuadro elegido -->
+  <aside class="cartelas" id="cartelas" aria-live="polite">
+    <button type="button" class="cartela-cerrar" id="cartela-cerrar" aria-label="Cerrar la cartela">✕</button>
+    <div class="cartela-obra" id="cartela-obra" aria-hidden="true"></div>
+    <p class="cartela-guia" id="cartela-guia">Elegí un cuadro para leer su cartela.</p>
+    {% for c in cuadros %}
+    <article class="cartela" id="cartela-{{ forloop.index }}" hidden>
+      <p class="cartela-num">Colección Blackstone · Nº {{ forloop.index }}</p>
+      {% if c.title %}<h2>{{ c.title }}</h2>{% endif %}
+      <dl>
+        {% if c.autor %}<dt>Autor</dt><dd>{{ c.autor }}</dd>{% endif %}
+        {% if c.anio %}<dt>Año</dt><dd>{{ c.anio }}</dd>{% endif %}
+        {% if c.tecnica %}<dt>Técnica</dt><dd>{{ c.tecnica }}</dd>{% endif %}
+        {% if c.adquisicion %}<dt>Momento de adquisición</dt><dd>{{ c.adquisicion }}</dd>{% endif %}
+      </dl>
+      <div class="cartela-texto">{{ c.content | markdownify }}</div>
+      {% if c.ubicacion %}<dl><dt>Ubicación</dt><dd>{{ c.ubicacion }}</dd></dl>{% endif %}
+    </article>
+    {% endfor %}
+  </aside>
+  <div class="cartela-velo" id="cartela-velo"></div>
+</div>

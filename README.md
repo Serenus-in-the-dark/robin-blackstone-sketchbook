@@ -61,6 +61,24 @@ donde_lo_use:
 
 Cualquier campo que no pongas simplemente no aparece (salvo `title` y `fecha`, que son obligatorios).
 
+## 3 bis. Galería Blackstone (los cuadros)
+
+La pestaña **Galería Blackstone** muestra todos los cuadros; al tocar uno, su cartela aparece a la derecha.
+
+1. Subí la pintura a `assets/img/cuadros/` y el marco a `assets/img/marcos/` (PNG con el centro transparente).
+2. Copiá `_plantilla/nuevo-cuadro.md` dentro de `_cuadros` y completalo.
+
+| Campo | Qué es |
+|---|---|
+| `title`, `orden` | Título de la obra y su lugar en la pared (obligatorios) |
+| `autor`, `anio`, `tecnica`, `adquisicion`, `ubicacion` | Datos de la cartela |
+| `imagen` | La pintura |
+| `marco` + `hueco` | El marco y cuánto ocupa de cada lado: `"arriba derecha abajo izquierda"` en % |
+| `enmarcado: true` | Si la imagen ya trae el marco incluido (reemplaza a `marco` y `hueco`) |
+| `tamano` | `chico`, `mediano` o `grande` |
+
+La breve descripción va debajo de la segunda línea `---`. Sin `marco` ni `enmarcado`, el cuadro lleva un marco dorado sencillo.
+
 ## 4. Temas
 
 Arriba a la izquierda está el botón **✦ Temas**, que cambia toda la paleta del sitio:
@@ -120,7 +138,9 @@ El perfil de estilo de Robin (sus reglas de vestuario y su paleta) está en `per
 _config.yml              configuración (nombre del sitio, baseurl)
 index.html               portada + galería de láminas con filtros por etiqueta
 perfil.md                página "Su estilo"
+galeria.html             página "Galería Blackstone"
 _looks/                  ← un archivo .md por look
+_cuadros/                ← un archivo .md por cuadro
 _plantilla/nuevo-look.md plantilla para copiar (no se publica)
 _layouts/default.html    marco común: cabecera, selector de temas, reproductor (rosa y flor de Pascua) y adornos
 _layouts/look.html       página de cada look (lámina grande con pasador de imágenes + ficha + notas)
@@ -128,6 +148,8 @@ _data/canciones.yml          ← canciones del tema Medianoche
 _data/canciones_navidad.yml  ← canciones del tema White Christmas
 assets/musica/           ← archivos de música
 assets/img/looks/        ← bocetos e imágenes
+assets/img/cuadros/      ← pinturas de la galería
+assets/img/marcos/       ← marcos de los cuadros
 assets/css/style.css     todo el diseño, con los colores de los dos temas al principio
 assets/js/sitio.js       navegación sin recargar, filtros, pasador, reproductor, temas y nieve
 ```

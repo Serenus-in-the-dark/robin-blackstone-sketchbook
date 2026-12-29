@@ -445,14 +445,16 @@ nav a:hover { color: var(--oro); }
 }
 .cortina i:first-child { left: 0; }
 .cortina i:nth-child(2) { right: 0; background-position: right top; }
+.cortina canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cortina.tela i { display: none; } /* la tela animada (cortinas.js) reemplaza a los paños simples */
 .cortina b {
   position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
   font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 18px;
-  color: #f0dcae; text-shadow: 0 1px 5px #000; transition: opacity .3s;
+  color: #f0dcae; text-shadow: 0 1px 5px #000; transition: opacity .5s 1.3s; /* vuelve cuando la cortina ya se cerró */
 }
 .descorrido .cortina i:first-child { transform: translateX(-88%); }
 .descorrido .cortina i:nth-child(2) { transform: translateX(88%); }
-.descorrido .cortina b { opacity: 0; }
+.descorrido .cortina b { opacity: 0; transition: opacity .3s; }
 .cartela-obra .cortina { display: none; }
 .obra.con-marco .lienzo img { height: 100%; object-fit: cover; }
 .obra.con-marco .moldura { position: relative; }

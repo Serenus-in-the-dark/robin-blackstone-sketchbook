@@ -164,7 +164,7 @@
         // obra velada: primero se corre la cortina y después aparece la cartela
         mostrar(null);
         c.classList.add('descorrido');
-        espera = setTimeout(function () { mostrar(c); }, 1100);
+        espera = setTimeout(function () { mostrar(c); }, 1700);
       });
     });
     cerrarCartela = function () {
@@ -184,6 +184,7 @@
 
   function iniciarPagina() {
     iniciarCuadros();
+    if (window.iniciarCortinas) window.iniciarCortinas(); // assets/js/cortinas.js
     iniciarFiltros();
     iniciarPasador();
   }

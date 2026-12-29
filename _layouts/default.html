@@ -12,14 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
-  <!-- Aplica el tema guardado (Medianoche o White Christmas) antes de dibujar la página, para que no parpadee -->
-  <script>try { var t = localStorage.getItem('rb-tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}</script>
 </head>
 <body>
 
   <!-- ═══ Ornamentos compartidos ═══
-       Filtros de trazo "a mano" y de cera, y los adornos que usan las láminas.
-       En White Christmas, el contenido de #luna se reemplaza por el de #copo (copo de nieve). -->
+       Filtros de trazo "a mano" y de cera, y los adornos que usan las láminas. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="aMano"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/></filter>
     <filter id="cera"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter>
@@ -33,15 +30,6 @@
   <header class="cabecera">
 
     <div class="cabecera-izquierda">
-      <!-- Selector de temas -->
-      <div class="temas">
-        <button class="temas-boton" id="temas-boton" aria-expanded="false" aria-controls="temas-menu">✦ Temas</button>
-        <div class="temas-menu" id="temas-menu" hidden>
-          <button data-tema="medianoche"><span class="muestra"><i style="background:#16121a"></i><i style="background:#5b1a2a"></i><i style="background:#b8975a"></i><i style="background:#d8d6d2"></i></span>Medianoche</button>
-          <button data-tema="navidad"><span class="muestra"><i style="background:#F0E6D2"></i><i style="background:#E6C76B"></i><i style="background:#8FAECC"></i><i style="background:#C6DEF1"></i></span>White Christmas</button>
-        </div>
-      </div>
-
       <a href="{{ '/' | relative_url }}" class="marca">
         <span class="monograma">RB</span>
         <span class="marca-texto">Robin Blackstone<small>Sketchbook de vestuario</small></span>

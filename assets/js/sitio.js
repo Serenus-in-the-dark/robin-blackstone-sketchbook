@@ -4,8 +4,7 @@
      1. Navegación sin recargar (para que la música no se corte)
      2. Filtros de la galería
      3. Pasador de imágenes de cada look
-     4. Reproductor de música (una lista de canciones por tema)
-     5. Temas (Medianoche / White Christmas) y nieve
+     4. Reproductor de música
    ═════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -124,7 +123,7 @@
   });
 
 
-  /* ─── Galería Blackstone: al tocar un cuadro aparece su cartela ─── */
+  /* ─── Galería Blackstone: al tocar un cuadro, queda solo y grande, con su cartela ─── */
 
   var cerrarCartela = null; // la función para cerrar, si estamos en la galería
 
@@ -134,47 +133,56 @@
     if (!salon) return;
     var cuadros = salon.querySelectorAll('.cuadro');
     var guia = salon.querySelector('#cartela-guia');
-    var copia = salon.querySelector('#cartela-obra');
-    var elegido = null, espera = null;
+    var elegido = null, espera = null, alturaAnterior = 0;
 
-    function mostrar(cuadro) {
+    function mostrarCartela(cuadro) {
+      salon.querySelectorAll('.cartela').forEach(function (t) {
+        t.hidden = !cuadro || t.id !== cuadro.dataset.cartela;
+      });
+      salon.classList.toggle('con-cartela', !!cuadro);
+      salon.querySelector('#cartelas').scrollTop = 0;
+    }
+
+    function ampliar(cuadro) {
       clearTimeout(espera);
+      if (cuadro) {
+        alturaAnterior = window.scrollY;
+        // proporción de la obra, para que entre completa en la pantalla (style.css)
+        var obra = cuadro.querySelector('.obra');
+        cuadro.style.setProperty('--proporcion', obra.offsetWidth / obra.offsetHeight);
+      }
       elegido = cuadro;
       cuadros.forEach(function (c) {
         c.classList.toggle('elegido', c === cuadro);
         c.classList.toggle('descorrido', c === cuadro);
         c.setAttribute('aria-expanded', c === cuadro);
       });
-      salon.querySelectorAll('.cartela').forEach(function (t) {
-        t.hidden = !cuadro || t.id !== cuadro.dataset.cartela;
-      });
       guia.hidden = !!cuadro;
       salon.classList.toggle('abierta', !!cuadro);
+      mostrarCartela(null);
       if (cuadro) {
-        // en el celular la cartela tapa la pared: lleva una copia chica del cuadro
-        copia.replaceChildren(cuadro.querySelector('.obra').cloneNode(true));
-        salon.querySelector('#cartelas').scrollTop = 0;
+        window.scrollTo(0, salon.getBoundingClientRect().top + window.scrollY - 24);
+        // obra velada: primero se corre la cortina y después aparece la cartela
+        if (cuadro.querySelector('.cortina')) espera = setTimeout(function () { mostrarCartela(cuadro); }, 1700);
+        else mostrarCartela(cuadro);
+      } else {
+        window.scrollTo(0, alturaAnterior); // vuelve a donde estaba en la pared
       }
     }
 
-    cuadros.forEach(function (c) {
-      c.addEventListener('click', function () {
-        if (c === elegido) { mostrar(null); return; }
-        if (!c.querySelector('.cortina')) { mostrar(c); return; }
-        // obra velada: primero se corre la cortina y después aparece la cartela
-        mostrar(null);
-        c.classList.add('descorrido');
-        espera = setTimeout(function () { mostrar(c); }, 1700);
-      });
-    });
     cerrarCartela = function () {
       var antes = elegido;
       if (!antes) return;
-      mostrar(null);
+      ampliar(null);
       antes.focus({ preventScroll: true });
     };
+    cuadros.forEach(function (c) {
+      c.addEventListener('click', function () {
+        if (c === elegido) cerrarCartela(); else ampliar(c);
+      });
+    });
     salon.querySelector('#cartela-cerrar').addEventListener('click', cerrarCartela);
-    salon.querySelector('#cartela-velo').addEventListener('click', cerrarCartela);
+    salon.querySelector('#volver').addEventListener('click', cerrarCartela);
   }
 
   document.addEventListener('keydown', function (e) {
@@ -192,9 +200,7 @@
 
 
   /* ─── 4. Reproductor de música ───────────────────────────────
-     Cada tema tiene su propia lista de canciones:
-       _data/canciones.yml          → Medianoche
-       _data/canciones_navidad.yml  → White Christmas
+     Las canciones salen de _data/canciones.yml.
      Como la cabecera nunca se recarga, el audio sigue sonando
      al cambiar de página. */
 
@@ -282,7 +288,7 @@
     esperandoToque = true;
     rep.classList.add('espera');
     function alTocar(e) {
-      if (e.target.closest && e.target.closest('#reproductor, .temas')) return; // esos botones ya hacen lo suyo
+      if (e.target.closest && e.target.closest('#reproductor')) return; // esos botones ya hacen lo suyo
       dejarDeEsperar();
       if (!pausadoPorUsuario) reproducir();
     }
@@ -294,14 +300,6 @@
       document.removeEventListener('pointerdown', alTocar, true);
       document.removeEventListener('keydown', alTocar, true);
     };
-  }
-
-  // al cambiar de tema: cambia la lista; si estaba sonando, sigue sonando con la nueva
-  function usarListaDelTema(seguirSonando) {
-    audio.pause();
-    canciones = listaDe(temaActual());
-    errores = 0;
-    cargar(0, seguirSonando);
   }
 
   // estado del audio → aspecto del reproductor
@@ -398,111 +396,4 @@
       if (!pausadoPorUsuario && audio.paused) reproducir();
     }, SEGUNDOS_PARA_EMPEZAR * 1000);
   }
-
-
-  /* ─── 5. Temas y nieve ─────────────────────────────────────── */
-
-  var LUNA = document.querySelector('#luna').innerHTML;
-  var COPO = document.querySelector('#copo').innerHTML;
-  var botonTemas = document.getElementById('temas-boton');
-  var menuTemas = document.getElementById('temas-menu');
-
-  function aplicarTema(tema, guardarEleccion) {
-    var anterior = temaActual();
-    if (tema === 'medianoche') delete document.documentElement.dataset.tema;
-    else document.documentElement.dataset.tema = tema;
-    if (guardarEleccion) { try { localStorage.setItem('rb-tema', tema); } catch (e) {} }
-
-    // adorno: luna en Medianoche, copo de nieve en White Christmas
-    document.querySelector('#luna').innerHTML = tema === 'navidad' ? COPO : LUNA;
-    if (tema === 'navidad') nieve.empezar(); else nieve.parar();
-
-    menuTemas.querySelectorAll('button').forEach(function (b) {
-      b.classList.toggle('activo', b.dataset.tema === tema);
-    });
-    if (anterior !== tema && guardarEleccion) usarListaDelTema(!audio.paused || esperandoToque);
-  }
-
-  botonTemas.addEventListener('click', function () {
-    var abrir = menuTemas.hidden;
-    menuTemas.hidden = !abrir;
-    botonTemas.setAttribute('aria-expanded', abrir);
-  });
-  menuTemas.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-tema]');
-    if (!b) return;
-    aplicarTema(b.dataset.tema, true);
-    menuTemas.hidden = true;
-    botonTemas.setAttribute('aria-expanded', 'false');
-  });
-  document.addEventListener('click', function (e) {
-    if (!menuTemas.hidden && !e.target.closest('.temas')) {
-      menuTemas.hidden = true;
-      botonTemas.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // nieve que cae lentamente sobre toda la página
-  var nieve = (function () {
-    var lienzo = null, ctx, copos = [], animacion = null;
-    var calma = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function medir() {
-      var r = window.devicePixelRatio || 1;
-      lienzo.width = innerWidth * r; lienzo.height = innerHeight * r;
-      ctx.setTransform(r, 0, 0, r, 0, 0);
-    }
-    function nuevoCopo(arriba) {
-      return {
-        x: Math.random() * innerWidth,
-        y: arriba ? -10 : Math.random() * innerHeight,
-        r: 1 + Math.random() * 2.6,              // tamaño
-        v: 0.25 + Math.random() * 0.55,          // velocidad de caída (lenta)
-        fase: Math.random() * Math.PI * 2,       // vaivén de costado
-        a: 0.55 + Math.random() * 0.4            // opacidad
-      };
-    }
-    function cuadro() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (var i = 0; i < copos.length; i++) {
-        var c = copos[i];
-        c.y += c.v; c.fase += 0.01;
-        c.x += Math.sin(c.fase) * 0.35;
-        if (c.y > innerHeight + 10) copos[i] = nuevoCopo(true);
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,' + c.a + ')';
-        ctx.shadowColor = 'rgba(107,143,179,.55)'; // borde celeste para que se vea sobre el fondo claro
-        ctx.shadowBlur = 3;
-        ctx.fill();
-      }
-      animacion = requestAnimationFrame(cuadro);
-    }
-    return {
-      empezar: function () {
-        if (calma || animacion) return;
-        if (!lienzo) {
-          lienzo = document.createElement('canvas');
-          lienzo.id = 'nieve';
-          lienzo.setAttribute('aria-hidden', 'true');
-          document.body.appendChild(lienzo);
-          ctx = lienzo.getContext('2d');
-          addEventListener('resize', medir);
-        }
-        lienzo.hidden = false;
-        medir();
-        var cantidad = Math.round(Math.min(140, innerWidth * innerHeight / 9000));
-        copos = [];
-        for (var i = 0; i < cantidad; i++) copos.push(nuevoCopo(false));
-        cuadro();
-      },
-      parar: function () {
-        if (animacion) cancelAnimationFrame(animacion);
-        animacion = null;
-        if (lienzo) lienzo.hidden = true;
-      }
-    };
-  })();
-
-  aplicarTema(temaActual(), false);
 })();

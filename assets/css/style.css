@@ -11,7 +11,7 @@
      7. Página "Su estilo"
      7 bis. Galería Blackstone (pared, cuadros y cartela)
      8. Reproductor de música (rosa / flor de Pascua, tallo / muérdago)
-     9. Selector de temas y nieve
+     9. Marca, a la izquierda de la cabecera
     10. Celular y movimiento reducido
    ═════════════════════════════════════════════════════════════ */
 
@@ -461,7 +461,6 @@ nav a:hover { color: var(--oro); }
 .descorrido .cortina i:first-child { transform: translateX(-88%); }
 .descorrido .cortina i:nth-child(2) { transform: translateX(88%); }
 .descorrido .cortina b { opacity: 0; transition: opacity .3s; }
-.cartela-obra .cortina { display: none; }
 .obra.con-marco .lienzo img { height: 100%; object-fit: cover; }
 .obra.con-marco .moldura { position: relative; }
 .obra.marco-simple {
@@ -503,7 +502,6 @@ nav a:hover { color: var(--oro); }
   font-size: 17px; color: #2a2018; background: none; border: 0;
 }
 .abierta .cartela-cerrar { display: block; }
-.cartela-obra, .cartela-velo { display: none; }
 
 @media (max-width: 860px) {
   .salon { display: block; }
@@ -511,16 +509,28 @@ nav a:hover { color: var(--oro); }
   .cuadro, .cuadro.enmarcada { width: calc(50% - 10px); }
   .cuadro.chico, .cuadro.enmarcada.chico { width: 38%; }
   .cuadro.grande, .cuadro.enmarcada.grande { width: 96%; }
-  /* la cartela entra deslizándose desde la derecha */
-  .cartelas {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(86vw, 380px); max-height: none;
-    transform: translateX(105%); visibility: hidden; transition: transform .35s ease, visibility .35s;
-  }
-  .abierta .cartelas { transform: none; visibility: visible; }
-  .cartela { animation: none; }
-  .cartela-obra { display: block; width: 74%; margin: 16px auto 22px; }
-  .cartela-velo { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; transition: opacity .35s; }
-  .abierta .cartela-velo { opacity: 1; pointer-events: auto; }
+  .cartelas { display: none; position: relative; top: 0; max-height: none; margin-top: 24px; }
+  .con-cartela .cartelas { display: block; } /* debajo del cuadro ampliado */
+}
+
+/* obra ampliada: queda sola en la pared, lo más grande que entre en la pantalla */
+.volver-pared {
+  display: none; position: absolute; left: 14px; top: 32px; z-index: 2; padding: 5px 12px; cursor: pointer;
+  font-family: "IM Fell English SC", serif; font-size: 15px; color: var(--texto);
+  background: var(--noche-2); border: 1px solid color-mix(in srgb, var(--oro) 50%, transparent); border-radius: 2px;
+}
+.volver-pared:hover { color: var(--oro); border-color: var(--oro); }
+.abierta .volver-pared { display: block; }
+.abierta .cuadro:not(.elegido) { display: none; }
+.abierta .chapa { display: none; } /* el título ya está en la cartela */
+.abierta .pared { min-height: calc(100vh - 48px); padding: 82px 28px 20px; }
+.abierta .cuadro.elegido {
+  width: min(100%, max(240px, (100vh - 154px) * var(--proporcion, 1))); /* alto disponible × proporción */
+  cursor: zoom-out; transform: none; animation: ampliar .45s ease;
+}
+@keyframes ampliar { from { opacity: 0; transform: scale(.8); } }
+@media (max-width: 860px) {
+  .abierta .pared { min-height: 0; padding: 86px 14px 24px; }
 }
 
 
@@ -665,40 +675,8 @@ nav a:hover { color: var(--oro); }
 .reproductor.vacio .rep-controles button { opacity: .35; cursor: default; }
 
 
-/* ─── 9. Selector de temas y nieve ─── */
+/* ─── 9. Marca, a la izquierda de la cabecera ─── */
 .cabecera-izquierda { display: flex; align-items: center; gap: 22px; }
-.temas { position: relative; }
-.temas-boton {
-  padding: 6px 14px; cursor: pointer;
-  font-family: "IM Fell English SC", serif; font-size: 15px; letter-spacing: .05em;
-  color: var(--texto); background: transparent;
-  border: 1px solid color-mix(in srgb, var(--oro) 50%, transparent); border-radius: 2px;
-}
-.temas-boton:hover, .temas-boton[aria-expanded="true"] { border-color: var(--oro); color: var(--oro); }
-.temas-menu {
-  position: absolute; top: calc(100% + 8px); left: 0; z-index: 50;
-  display: grid; gap: 4px; min-width: 220px; padding: 8px;
-  background: var(--noche-2);
-  border: 1px solid color-mix(in srgb, var(--oro) 50%, transparent);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--sombra) calc(60% * var(--sombra-fuerza)), transparent);
-}
-.temas-menu button {
-  display: flex; align-items: center; gap: 10px; padding: 8px 10px; cursor: pointer; text-align: left;
-  font-family: "IM Fell English", Georgia, serif; font-size: 17px;
-  color: var(--texto); background: transparent; border: 1px solid transparent;
-}
-.temas-menu button:hover { border-color: color-mix(in srgb, var(--oro) 40%, transparent); }
-.temas-menu button.activo { border-color: var(--oro); }
-.temas-menu .muestra { display: flex; flex: none; }
-.temas-menu .muestra i {
-  width: 14px; height: 14px; margin-right: -4px; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--texto) 45%, transparent);
-}
-
-/* nieve (solo en White Christmas): queda por encima de todo pero no bloquea los clics */
-#nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
-
-
 /* ─── 10. Celular y movimiento reducido ─── */
 @media (max-width: 760px) {
   .cabecera-derecha { width: 100%; justify-content: space-between; }
@@ -708,6 +686,6 @@ nav a:hover { color: var(--oro); }
 
 /* si la persona pidió menos movimiento en su sistema: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {
-  .rosa .petalos path, .rosa .espiral, .reproductor .rosa, .flor .corola, .cartela { animation: none !important; }
+  .rosa .petalos path, .rosa .espiral, .reproductor .rosa, .flor .corola, .cartela, .cuadro { animation: none !important; }
   .cartelas, .cuadro, .cortina i, .cortina::after { transition: none !important; }
 }

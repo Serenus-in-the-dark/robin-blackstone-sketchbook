@@ -14,6 +14,7 @@ permalink: /galeria/
 
   <!-- La pared con todos los cuadros -->
   <div class="pared">
+    <button type="button" class="volver-pared" id="volver">‹ Ver toda la colección</button>
     {% if cuadros.size == 0 %}
     <p class="pared-vacia">Las obras aguardan su marco.<br>La colección será colgada en breve.</p>
     {% endif %}
@@ -33,7 +34,6 @@ permalink: /galeria/
   <!-- La cartela del cuadro elegido -->
   <aside class="cartelas" id="cartelas" aria-live="polite">
     <button type="button" class="cartela-cerrar" id="cartela-cerrar" aria-label="Cerrar la cartela">✕</button>
-    <div class="cartela-obra" id="cartela-obra" aria-hidden="true"></div>
     <p class="cartela-guia" id="cartela-guia">Elegí un cuadro para leer su cartela.</p>
     {% for c in cuadros %}
     <article class="cartela" id="cartela-{{ forloop.index }}" hidden>
@@ -52,5 +52,4 @@ permalink: /galeria/
     </article>
     {% endfor %}
   </aside>
-  <div class="cartela-velo" id="cartela-velo"></div>
 </div>

@@ -465,10 +465,12 @@ nav a:hover { color: var(--oro); }
 .elegido .obra { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--oro-claro) 60%, transparent)); }
 
 .chapa {
-  display: block; width: max-content; margin: 14px auto 0; padding: 1px 12px;
-  font-family: "IM Fell English SC", serif; font-size: 14px; color: #33260c;
+  display: block; width: max-content; max-width: 100%; margin: 14px auto 0; padding: 3px 14px; line-height: 1.25; text-align: center;
+  font-family: "IM Fell English SC", serif; font-size: 15px; color: #33260c;
   background: linear-gradient(#dcc07e, #a98643); border: 1px solid #6e5517;
 }
+
+.chapa-anio { white-space: nowrap; }
 
 /* la cartela, a la derecha */
 .cartelas {

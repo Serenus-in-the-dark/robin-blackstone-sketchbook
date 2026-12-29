@@ -24,7 +24,8 @@ permalink: /galeria/
         {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}"{% if c.encuadre %} style="object-position:{{ c.encuadre }}"{% endif %}>{% if c.cortina %}<span class="cortina"><i></i><i></i><b>Obra velada</b></span>{% endif %}</span>{% endif %}
         {% if c.marco %}<img class="moldura" src="{{ c.marco | relative_url }}" alt="">{% endif %}
       </span>
-      <span class="chapa">Nº {{ forloop.index }}</span>
+      {% comment %} En la chapa va solo el título en español (lo que está antes del paréntesis) y el año {% endcomment %}
+      <span class="chapa">{{ c.title | split: " (" | first }}{% if c.anio %} <span class="chapa-anio">({{ c.anio }})</span>{% endif %}</span>
     </button>
     {% endfor %}
   </div>

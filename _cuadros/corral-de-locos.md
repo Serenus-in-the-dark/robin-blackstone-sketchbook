@@ -6,6 +6,8 @@ anio: "1794"
 escuela: "Romanticismo español"
 tecnica: "Óleo sobre hojalata"
 imagen: assets/img/cuadros/corral-de-locos.jpg
+marco: assets/img/marcos/cassetta-espanola-negra.webp
+hueco: "14.5% 16.9% 14.2% 17.1%"
 tamano: mediano
 ---
 

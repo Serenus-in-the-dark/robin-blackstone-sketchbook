@@ -6,6 +6,8 @@ escuela: "Arte contemporáneo"
 tecnica: "Óleo sobre tabla, con veladuras oscuras"
 credito: "Obra real: Nightly Visit, ilustración digital 3D de outrunyouth (Victor), hecha en Blender."
 imagen: assets/img/cuadros/visita-nocturna.jpg
+marco: assets/img/marcos/violeta-rocalla.webp
+hueco: "12.7% 16.1% 12.5% 12.5%"
 tamano: mediano
 ---
 

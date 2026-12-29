@@ -18,10 +18,10 @@ permalink: /galeria/
     <p class="pared-vacia">Las obras aguardan su marco.<br>La colección será colgada en breve.</p>
     {% endif %}
     {% for c in cuadros %}
-    <button type="button" class="cuadro {{ c.tamano | default: 'mediano' }}" data-cartela="cartela-{{ forloop.index }}" aria-expanded="false" aria-label="Ver la cartela de {{ c.title | default: 'esta obra' | escape }}">
+    <button type="button" class="cuadro {{ c.tamano | default: 'mediano' }}{% if c.marco %} enmarcada{% endif %}" data-cartela="cartela-{{ forloop.index }}" aria-expanded="false" aria-label="Ver la cartela de {{ c.title | default: 'esta obra' | escape }}">
       <i class="cordel"></i>
       <span class="obra{% if c.marco %} con-marco{% elsif c.enmarcado %} ya-enmarcado{% else %} marco-simple{% endif %}">
-        {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}">{% if c.cortina %}<span class="cortina"><i></i><i></i><b>Obra velada</b></span>{% endif %}</span>{% endif %}
+        {% if c.imagen %}<span class="lienzo"{% if c.marco %} style="inset:{{ c.hueco | default: '12%' }}"{% endif %}><img src="{{ c.imagen | relative_url }}" alt="{{ c.title | escape }}"{% if c.encuadre %} style="object-position:{{ c.encuadre }}"{% endif %}>{% if c.cortina %}<span class="cortina"><i></i><i></i><b>Obra velada</b></span>{% endif %}</span>{% endif %}
         {% if c.marco %}<img class="moldura" src="{{ c.marco | relative_url }}" alt="">{% endif %}
       </span>
       <span class="chapa">Nº {{ forloop.index }}</span>

@@ -6,6 +6,8 @@ anio: "1895"
 escuela: "Academicismo victoriano y esteticismo"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/sol-ardiente.jpg
+marco: assets/img/marcos/negro-y-oro-cuadrado.webp
+hueco: "22% 21.6% 23% 22%"
 tamano: mediano
 ---
 

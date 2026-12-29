@@ -6,6 +6,8 @@ anio: "1896"
 escuela: "Prerrafaelismo tardío"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/pandora.jpg
+marco: assets/img/marcos/madera-tallada-follaje.webp
+hueco: "14.7% 15.4% 11.9% 15.6%"
 tamano: mediano
 ---
 

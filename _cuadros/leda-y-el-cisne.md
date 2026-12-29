@@ -4,6 +4,9 @@ orden: 7
 autor: "Tadeusz Styka"
 escuela: "Academicismo tardío, siglo XX"
 imagen: assets/img/cuadros/leda-y-el-cisne.jpg
+marco: assets/img/marcos/plata-rocalla.webp
+hueco: "15.5% 13.2% 15.4% 13.4%"
+encuadre: "right center"
 tamano: grande
 cortina: true
 ---

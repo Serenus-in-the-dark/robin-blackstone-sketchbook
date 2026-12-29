@@ -6,6 +6,8 @@ anio: "1866"
 escuela: "Academicismo francés, Segundo Imperio"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/la-novia-reticente.jpg
+marco: assets/img/marcos/oro-rocalla.webp
+hueco: "14.9% 17.7% 14.9% 17.5%"
 tamano: mediano
 ---
 

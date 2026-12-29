@@ -6,6 +6,8 @@ anio: "1841"
 escuela: "Romanticismo inglés"
 tecnica: "Óleo sobre lienzo"
 imagen: assets/img/cuadros/pandemonium.jpg
+marco: assets/img/marcos/bronce-oscuro-apaisado.webp
+hueco: "22.1% 16.2% 21.9% 16.6%"
 tamano: grande
 ---
 

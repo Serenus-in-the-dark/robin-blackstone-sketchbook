@@ -74,6 +74,7 @@ La pestaña **Galería Blackstone** muestra todos los cuadros; al tocar uno, su 
 | `autor`, `anio`, `escuela`, `tecnica`, `adquisicion`, `ubicacion` | Datos de la cartela |
 | `imagen` | La pintura |
 | `marco` + `hueco` | El marco y cuánto ocupa de cada lado: `"arriba derecha abajo izquierda"` en % |
+| `encuadre` | Opcional: qué parte se conserva si el marco recorta la pintura (`"right center"`, `"center top"`) |
 | `enmarcado: true` | Si la imagen ya trae el marco incluido (reemplaza a `marco` y `hueco`) |
 | `tamano` | `chico`, `mediano` o `grande` |
 | `cortina: true` | Tapa la obra con una cortina de terciopelo que se corre al tocarla |

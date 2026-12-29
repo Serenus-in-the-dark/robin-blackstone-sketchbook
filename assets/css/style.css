@@ -416,6 +416,10 @@ nav a:hover { color: var(--oro); }
 }
 .cuadro.chico { width: 165px; }
 .cuadro.grande { width: 340px; }
+/* con marco propio: algo más anchos, porque la moldura ocupa lugar */
+.cuadro.enmarcada { width: 285px; }
+.cuadro.enmarcada.chico { width: 210px; }
+.cuadro.enmarcada.grande { width: 400px; }
 .cuadro:hover { transform: translateY(-3px); }
 .cuadro:focus-visible { outline: 1px dotted var(--oro-claro); outline-offset: 10px; }
 
@@ -496,9 +500,9 @@ nav a:hover { color: var(--oro); }
 @media (max-width: 860px) {
   .salon { display: block; }
   .pared { padding: 54px 14px 34px; gap: 48px 20px; }
-  .cuadro { width: calc(50% - 10px); }
-  .cuadro.chico { width: 38%; }
-  .cuadro.grande { width: 84%; }
+  .cuadro, .cuadro.enmarcada { width: calc(50% - 10px); }
+  .cuadro.chico, .cuadro.enmarcada.chico { width: 38%; }
+  .cuadro.grande, .cuadro.enmarcada.grande { width: 96%; }
   /* la cartela entra deslizándose desde la derecha */
   .cartelas {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 60; width: min(86vw, 380px); max-height: none;
@@ -506,7 +510,7 @@ nav a:hover { color: var(--oro); }
   }
   .abierta .cartelas { transform: none; visibility: visible; }
   .cartela { animation: none; }
-  .cartela-obra { display: block; width: 62%; margin: 16px auto 22px; }
+  .cartela-obra { display: block; width: 74%; margin: 16px auto 22px; }
   .cartela-velo { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; transition: opacity .35s; }
   .abierta .cartela-velo { opacity: 1; pointer-events: auto; }
 }

@@ -4,6 +4,7 @@
    Dibuja la foto de la cortina sobre una malla que se deforma
    como tela: los pliegues se juntan al abrir, el ruedo llega más
    tarde que la parte de arriba y cerrada ondula apenas.
+   Las ondas de arriba son una imagen aparte y fija (style.css).
    Si el navegador no puede (sin WebGL) o la persona pidió menos
    movimiento, queda la cortina simple de style.css.
    ═════════════════════════════════════════════════════════════ */
@@ -16,7 +17,7 @@
   var BRISA = 0.007;        // ondulación con la cortina cerrada (0 = quieta)
 
   var FILAS = 28, COLUMNAS = 72, SOMBRA = 0.16;
-  var FOTO = new URL('../img/cortina-negra.webp', document.currentScript.src).href;
+  var FOTO = new URL('../img/cortina-panos.webp', document.currentScript.src).href;
 
   var VERTICES =
     'attribute vec2 pos; attribute vec2 uv; attribute vec2 luz; varying vec2 vUv; varying vec2 vLuz;' +

@@ -440,13 +440,19 @@ nav a:hover { color: var(--oro); }
 .cortina i {
   position: absolute; top: 0; bottom: 0; width: 51%;
   /* cada paño muestra su mitad de la misma foto: cerrados, forman el cortinado entero */
-  background: #08070a url("../img/cortina-negra.webp") left top / 196.08% 100% no-repeat;
+  background: #08070a url("../img/cortina-panos.webp") left top / 196.08% 100% no-repeat;
   transition: transform 1s cubic-bezier(.6, 0, .3, 1);
 }
 .cortina i:first-child { left: 0; }
 .cortina i:nth-child(2) { right: 0; background-position: right top; }
 .cortina canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cortina.tela i { display: none; } /* la tela animada (cortinas.js) reemplaza a los paños simples */
+.cortina::after { /* las ondas de arriba: quedan fijas y apenas se recogen al abrir */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22.25%;
+  background: url("../img/cortina-guarda.webp") center top / 100% 100% no-repeat;
+  transform-origin: top; transition: transform 1.8s cubic-bezier(.45, 0, .25, 1);
+}
+.descorrido .cortina::after { transform: scaleY(.72); }
 .cortina b {
   position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
   font-family: "IM Fell English", Georgia, serif; font-style: italic; font-weight: 400; font-size: 18px;
@@ -703,5 +709,5 @@ nav a:hover { color: var(--oro); }
 /* si la persona pidió menos movimiento en su sistema: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {
   .rosa .petalos path, .rosa .espiral, .reproductor .rosa, .flor .corola, .cartela { animation: none !important; }
-  .cartelas, .cuadro, .cortina i { transition: none !important; }
+  .cartelas, .cuadro, .cortina i, .cortina::after { transition: none !important; }
 }
